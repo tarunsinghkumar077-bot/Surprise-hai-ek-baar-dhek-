@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💕</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #ffd6e7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Floating hearts background */
+  .hearts span {
+    position: absolute;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 18px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Teddy */
+  .teddy-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .teddy {
+    font-size: 70px;
+  }
+
+  /* Cheek flowers */
+  .cheek {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cheek.left {
+    left: -18px;
+    top: 32px;
+  }
+
+  .cheek.right {
+    right: -18px;
+    top: 32px;
+  }
+
+  .blush .cheek {
+    opacity: 1;
+  }
+
+  h2 {
+    margin: 10px 0 20px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 120px;
+  }
+
+  button {
+    padding: 10px 26px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+  }
+
+  #yesBtn {
+    background: #ff4d8d;
+    color: white;
+    left: 20px;
+    top: 40px;
+  }
+
+  #noBtn {
+    background: #ddd;
+    right: 20px;
+    top: 40px;
+  }
+
+  #message {
+    display: none;
+    font-size: 22px;
+    color: #ff2f78;
+    font-weight: bold;
+    min-height: 28px;
+  }
+
+  /* Kiss animation */
+  .kiss {
+    position: absolute;
+    font-size: 30px;
+    animation: kiss 3s linear forwards;
+  }
+
+  @keyframes kiss {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(1.5) translateY(-200px); opacity: 0; }
+  }
+
+  /* Name in heart animation */
+  .name-heart {
+    position: absolute;
+    font-size: 18px;
+    animation: nameFloat 4s ease-out forwards;
+    color: #ff2f78;
+    font-weight: bold;
+  }
+
+  @keyframes nameFloat {
+    from { transform: translateY(0) scale(0.8); opacity: 1; }
+    to { transform: translateY(-150px) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="card">
+  <div id="teddyBox" class="teddy-wrapper">
+    <div class="cheek left">🌸</div>
+    <div class="teddy">🧸</div>
+    <div class="cheek right">🌸</div>
+  </div>
+
+  <h2>smriti will you be my valentine?</h2>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_4f8b9f67e6.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const message = document.getElementById("message");
+  const buttons = document.querySelector(".buttons");
+  const hearts = document.querySelector(".hearts");
+  const music = document.getElementById("bgMusic");
+  const teddyBox = document.getElementById("teddyBox");
+
+  const finalText = "oh sabzi you love me 💕";
+  const herName = "smriti";
+
+  // Start music on first interaction
+  document.body.addEventListener("click", () => {
+    music.play();
+  }, { once: true });
+
+  // NO button escape (right side only)
+  noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.right = Math.random() * 40 + "px";
+    noBtn.style.top = Math.random() * 80 + "px";
+  });
+
+  // YES click
+  yesBtn.addEventListener("click", () => {
+    buttons.style.display = "none";
+    message.style.display = "block";
+    teddyBox.classList.add("blush");
+    typeWriter(finalText);
+    kissAnimation();
+    nameHeartAnimation();
+  });
+
+  // Background hearts
+  setInterval(() => {
+    const heart = document.createElement("span");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    hearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+
+  // Typewriter
+  function typeWriter(text) {
+    let i = 0;
+    message.innerHTML = "";
+    const interval = setInterval(() => {
+      message.innerHTML += text.charAt(i);
+      i++;
+      if (i >= text.length) clearInterval(interval);
+    }, 70);
+  }
+
+  // Kiss animation
+  function kissAnimation() {
+    for (let i = 0; i < 15; i++) {
+      const kiss = document.createElement("span");
+      kiss.innerHTML = "💋";
+      kiss.className = "kiss";
+      kiss.style.left = Math.random() * 100 + "vw";
+      kiss.style.bottom = "0";
+      document.body.appendChild(kiss);
+      setTimeout(() => kiss.remove(), 3000);
+    }
+  }
+
+  // Name inside heart animation
+  function nameHeartAnimation() {
+    for (let i = 0; i < 6; i++) {
+      const nh = document.createElement("div");
+      nh.className = "name-heart";
+      nh.innerHTML = `💖 ${herName} 💖`;
+      nh.style.left = Math.random() * 80 + 10 + "vw";
+      nh.style.bottom = "0";
+      document.body.appendChild(nh);
+      setTimeout(() => nh.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>
